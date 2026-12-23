@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: these lines are what Google and link previews show -->
+<title>Jamie Doe: The Series | Frontend Engineer</title>
+<meta name="description" content="Portfolio of Jamie Doe, Frontend Engineer.">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:title" content="Jamie Doe: The Series">
+<meta property="og:description" content="Not a streaming service. A frontend engineer's portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a1c'/%3E%3Cpath d='M10 6v20l17-10z' fill='%23e5162b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Title sequence -->
+<div id="intro" class="intro" aria-hidden="true">
+  <p class="intro-credit">A frontend engineering series</p>
+  <div class="intro-title" id="introTitle"></div>
+  <p class="intro-sub">The series</p>
+  <img class="intro-photo" src="assets/hero.svg" alt="" width="561" height="900">
+</div>
+<button id="skip" class="skip">Skip intro</button>
+
+<!-- Profile picker -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <h2 id="gateTitle">Who's watching?</h2>
+  <div class="profiles" id="profiles"></div>
+  <p>Every profile watches the same true story. It only changes what plays first.</p>
+</div>
+
+<div id="app" inert>
+  <a class="skiplink" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <a class="logo" href="#home" aria-label="Home"><b data-me="initial"></b> Series</a>
+    <nav id="navlinks" aria-label="Episodes"></nav>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+    <button class="who" id="who"><span id="whoName"></span><i id="whoIcon"></i><span class="sr">Switch profile</span></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="stage" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-text">
+        <p class="logo small"><b data-me="initial"></b> Series</p>
+        <h1 data-me="first"></h1>
+        <p class="tagline">The series</p>
+        <!-- EDIT: hero text -->
+        <p class="meta"><span class="rating">Your level</span> 2022 – Present <span id="nSeasons"></span> <span id="nOriginals"></span></p>
+        <p class="role">Frontend engineer, React and TypeScript</p>
+        <p class="synopsis">One or two sentences on what you build, who it is for and what you care about. Keep it short: this is the trailer, not the film.</p>
+        <p class="building"><i aria-hidden="true"></i><span>Currently building <a href="https://example.com/" target="_blank" rel="noopener">your project</a>.</span></p>
+        <div class="actions">
+          <button class="btn light" id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play intro</button>
+          <a class="btn dark" href="#story">View resume</a>
+          <a class="btn round" href="#about" aria-label="More about me">i</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/hero.svg" width="561" height="900" alt="Placeholder portrait">
+        <!-- EDIT: three small tags around your photo -->
+        <p class="float f1"><b>2+ years</b>of experience</p>
+        <p class="float f2"><b>Your company</b>Your City</p>
+        <p class="float f3"><b>Your strength</b>in a few words</p>
+      </div>
+      <div class="continue">
+        <div class="rowhead"><h2>Continue exploring</h2><div class="arrows" data-for="episodes"></div></div>
+        <div class="row" id="episodes" tabindex="0" role="group" aria-label="Episodes"></div>
+      </div>
+    </section>
+
+    <div id="sections">
+      <section id="story" class="sec">
+        <div class="head"><p class="kicker">The screenplay</p><h2>The full story</h2></div>
+        <div class="story">
+          <!-- EDIT: your resume -->
+          <article class="script">
+            <header>
+              <div><p class="lab">Starring</p><h3 data-me="full"></h3><p data-me="role"></p></div>
+              <p class="contact"><span data-me="city"></span><br><a data-link="email" data-me="email"></a><br><a data-link="linkedin">LinkedIn</a> <a data-link="github">GitHub</a></p>
+            </header>
+            <div class="cols">
+              <div>
+                <h4>Experience</h4>
+                <div class="job"><b>Your current role</b><span>2024 – Present</span></div>
+                <p class="at">Company name</p>
+                <ul>
+                  <li>Start each line with a verb: built, led, improved, shipped.</li>
+                  <li>Say what changed because of your work.</li>
+                  <li>Add a number when you have a real one.</li>
+                </ul>
+                <div class="job"><b>Your previous role</b><span>2022 – 2024</span></div>
+                <p class="at">Company name</p>
+                <ul>
+                  <li>Keep older roles shorter than your current one.</li>
+                  <li>Pick the points that match the job you want next.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Skills</h4>
+                <dl>
+                  <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, Redux Toolkit</dd>
+                  <dt>Languages</dt><dd>TypeScript, JavaScript, HTML, CSS</dd>
+                  <dt>Testing</dt><dd>Jest, Cypress, Playwright</dd>
+                  <dt>DevOps</dt><dd>GitHub Actions, Docker</dd>
+                </dl>
+                <h4>Education</h4>
+                <div class="job"><b>Your degree or course</b><span>2021</span></div>
+                <p class="at">School name</p>
+              </div>
+            </div>
+          </article>
+          <aside>
+            <h3>Every episode, on one page.</h3>
+            <p>Experience, skills and education in one PDF. Open it in the browser or keep a copy.</p>
+            <a class="btn light" data-link="resume" target="_blank" rel="noopener">Open resume</a>
+            <a class="btn dark" data-link="resume" download>Download PDF</a>
+            <ul class="stats"><li><b>2+</b>years</li><li><b>10+</b>features</li><li><b>3</b>projects</li></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="moments" class="sec">
+        <div class="head"><p class="kicker">Awards season</p><h2>Top moments</h2></div>
+        <div class="awards" id="awards"></div>
+        <h3 class="sub">Also this season</h3>
+        <ul class="extras" id="extras"></ul>
+      </section>
+
+      <section id="skills" class="sec">
+        <div class="head"><p class="kicker">Genres</p><h2>My skill universe</h2><p class="aside">Pick a genre to see its cast.</p></div>
+        <div class="universe">
+          <div class="genres" id="genres" role="tablist" aria-label="Skill genres" aria-orientation="vertical"></div>
+          <div class="cast" id="cast" role="tabpanel" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section id="originals" class="sec pin">
+        <div class="pinned">
+          <div class="head"><p class="kicker">Now streaming</p><h2><span data-me="first"></span> originals</h2></div>
+          <div class="reel" id="reel" tabindex="0" role="group" aria-label="Projects"></div>
+          <div class="track" aria-hidden="true"><i id="reelbar"></i></div>
+        </div>
+      </section>
+
+      <section id="about" class="sec">
+        <div class="head"><p class="kicker">The pilot</p><h2>About me</h2></div>
+        <div class="about">
+          <figure><img src="assets/about.svg" width="900" height="933" loading="lazy" alt="Placeholder portrait"><figcaption><small>Starring</small><b data-me="full" style="font-weight:400"></b></figcaption></figure>
+          <!-- EDIT: about you -->
+          <div>
+            <p class="lead">One line that says why you do this work.</p>
+            <p>Then a short paragraph: what you mostly work on, the tools you reach for, and what you are building on the side. Finish with something human, like where people can find you when you are not at a desk.</p>
+            <dl class="facts">
+              <div><dt>Now</dt><dd>Your role<small>Company name</small></dd></div>
+              <div><dt>Studied</dt><dd>Your degree<small>School name, 2021</small></dd></div>
+              <div><dt>Main language</dt><dd>TypeScript<small>with React</small></dd></div>
+              <div><dt>Based in</dt><dd>Your City<small>Country</small></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="sec">
+        <div class="head"><p class="kicker">Season by season</p><h2>My journey</h2></div>
+        <div class="seasons" id="seasons" role="tablist" aria-label="Seasons"></div>
+        <div class="season" id="season" role="tabpanel" tabindex="0"></div>
+      </section>
+
+      <section id="picks" class="sec">
+        <div class="head"><p class="kicker">Top 10 in the toolbox</p><h2><span data-me="first"></span>'s top picks</h2><div class="arrows" data-for="top10"></div></div>
+        <ol class="row top10" id="top10" tabindex="0" aria-label="Top 10 tools"></ol>
+      </section>
+    </div>
+
+    <footer class="end" id="contact">
+      <p class="kicker">The next episode</p>
+      <h2 aria-label="To be continued"><span aria-hidden="true" id="tbc"></span></h2>
+      <p>Hiring, building something, or just want to talk frontend? Write to me.</p>
+      <div class="actions">
+        <a class="btn light" data-link="email">Email me</a>
+        <a class="btn dark" data-link="linkedin">LinkedIn</a>
+        <a class="btn dark" data-link="github">GitHub</a>
+        <a class="btn dark" data-link="instagram">Instagram</a>
+      </div>
+      <p class="mail" data-me="email"></p>
+      <dl class="credits"><dt>Written and built by</dt><dd data-me="full"></dd><dt>Filmed on location in</dt><dd data-me="city"></dd></dl>
+    </footer>
+  </main>
+</div>
+<audio id="score" src="assets/score.m4a" loop preload="none"></audio>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
