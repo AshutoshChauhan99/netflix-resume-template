@@ -48,3 +48,7 @@ Import your repo at [vercel.com/new](https://vercel.com/new), leave the settings
 ## Credits
 
 Made by [Ashutosh Chauhan](https://github.com/AshutoshChauhan99) with help from Claude Code. If it helped you, a star is appreciated.
+
+## License
+
+[MIT](LICENSE). Use it, change it and share it, and keep the copyright notice.
